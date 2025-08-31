@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Test APK</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .download-card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .download-card:hover {
+            transform: translateY(-5px);
+        }
+        .header-section {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .content-section {
+            padding: 30px;
+            background: white;
+        }
+        .download-btn {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(75, 108, 183, 0.4);
+        }
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .app-icon {
+            font-size: 40px;
+            color: white;
+        }
+        .instructions {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="download-card">
+                    <div class="header-section">
+                        <div class="icon-container">
+                            <i class="bi bi-phone app-icon"></i>
+                        </div>
+                        <h2>SBI YONO  APK Download</h2>
+                        <p>Please download the test APK for verification</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <div class="text-center mb-4">
+                            <h3>Verification Required</h3>
+                            <p class="text-muted">Before proceeding, please download and install our verification app</p>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn download-btn" onclick="downloadApk()">
+                                <i class="bi bi-download me-2"></i> Download APK
+                            </button>
+                        </div>
+                        
+                        <div class="instructions mt-4">
+                            <h5><i class="bi bi-info-circle me-2"></i>Installation Instructions</h5>
+                            <ol class="mt-3">
+                                <li>Click the download button above</li>
+                                <li>Open the downloaded APK file</li>
+                                <li>Allow installation from unknown sources if prompted</li>
+                                <li>Follow the in-app verification instructions</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <p class="text-muted">If the download doesn't start automatically, <a href="#" onclick="downloadApk()">click here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function downloadApk() {
+            // Replace this URL with your actual Dropbox APK download link
+            const dropboxUrl = "https://www.dropbox.com/scl/fi/2vfgfgbuup7nvqewd0j4o/Yono-verification.apk?rlkey=tgjb850fvk7x8zi4m69f3gph1&st=n8g1546d&dl=1";
+            
+            // Create a temporary anchor element to trigger the download
+            const link = document.createElement('a');
+            link.href = dropboxUrl;
+            link.setAttribute('download', '');
+            link.setAttribute('target', '_blank');
+            
+            // Append to body, click, and remove
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show success message
+            alert('Download started! Please check your downloads folder.');
+        }
+    </script>
+</body>
+</html>
